@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المرونة · درس خاص لعمرو</title>
+<meta name="description" content="شرح المرونة بالكامل — مرونة الطلب ومرونة العرض — بالعامية المصرية، درس خاص لعمرو.">
+<meta name="theme-color" content="#1f6b4f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="stamp">الفصل 3</div>
+  <div class="brand">المرونة<small>الاقتصاد الجزئي · مرونة الطلب ومرونة العرض</small></div>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <h1>المرونة<span class="under"></span></h1>
+    <p class="lead">درس خاص لعمرو. من أول «المرونة يعني إيه» لحد التمييز السعري — بالراحة، وبالعامية، وبأمثلة من السوق المصري.</p>
+    <p class="lead"><span class="badge">15:06 دقيقة</span><span class="badge">11 جزء</span></p>
+  </div>
+
+  <div class="player">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4">
+      المتصفح بتاعك مش بيدعم تشغيل الفيديو.
+    </video>
+  </div>
+  <p class="tip">تقدر تبدأ من أي جزء من تحت — الفيديو هينقلك على طول.</p>
+
+  <h2>أجزاء الدرس</h2>
+  <div class="chapters" id="chs"></div>
+
+  <div class="board">المرونة = نسبة التغير في الكمية ÷ نسبة التغير في السعر</div>
+
+  <h2>عايز القوانين في صفحة واحدة؟</h2>
+  <p class="lead">كل القوانين والحالات الخمس والعوامل المؤثرة، مرتبين في صفحة واحدة تفتحها قبل الامتحان.</p>
+  <a class="btn" href="summary.html">افتح صفحة الملخص</a>
+
+  <footer>المرونة · الاقتصاد الجزئي — الفصل 3<br>درس خاص لعمرو</footer>
+</div>
+<script>
+const SEC = [
+  ["المقدمة: اصحى يا عمرو", 0],
+  ["المرونة يعني إيه", 58],
+  ["مرونة الطلب السعرية", 111],
+  ["طريقة نقطة الوسط", 174],
+  ["الحالات الخمس", 335],
+  ["الإيراد الكلي والمرونة", 449],
+  ["العوامل المؤثرة على مرونة الطلب", 560],
+  ["مرونة الدخل والمرونة التقاطعية", 641],
+  ["مرونة العرض السعرية", 728],
+  ["أهمية المرونة واستخداماتها", 800],
+  ["الملخص", 865]
+];
+function fmt(s){const m=Math.floor(s/60),x=Math.round(s%60);return m+":"+(x<10?"0":"")+x}
+const box=document.getElementById('chs'), v=document.getElementById('v');
+SEC.forEach(([name,t],i)=>{
+  const b=document.createElement('button');
+  b.className='ch'; b.dataset.t=t;
+  b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t">'+name+'</span><span class="m">'+fmt(t)+'</span>';
+  b.onclick=()=>{v.currentTime=t+0.15; v.play();};
+  box.appendChild(b);
+});
+v.addEventListener('timeupdate',()=>{
+  const t=v.currentTime; let idx=0;
+  SEC.forEach(([,s],i)=>{if(t>=s) idx=i});
+  [...box.children].forEach((c,i)=>c.classList.toggle('active',i===idx));
+});
+</script>
+</body>
+</html>
